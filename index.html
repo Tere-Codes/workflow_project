@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.pricing-card {
+  width: 300px;
+  background-color: #fff;
+  box-shadow: 0 0 10px #ccc;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 18px;
+  color: green;
+  margin-bottom: 15px;
+}
+
+.features {
+  list-style: none;
+  padding-left: 0;
+}
+
+.features li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.btn {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  margin-top: 15px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.btn:hover {
+  background: darkblue;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="cards-container"></div>
+
+<script>
+function Card(title, price, features) {
+  return `
+    <div class="pricing-card">
+      <h2 class="title">${title}</h2>
+      <p class="price">${price}</p>
+
+      <ul class="features">
+        ${features.map(feature => `<li>${feature}</li>`).join('')}
+      </ul>
+
+      <button class="btn">Start Trial</button>
+    </div>
+  `;
+}
+
+const plans = [
+  {
+    title: "Basic Plan",
+    price: "$9.99 / month",
+    features: ["1 GB Storage", "Basic Support", "All Core Features"]
+  },
+  {
+    title: "Pro Plan",
+    price: "$19.99 / month",
+    features: ["10 GB Storage", "Priority Support", "Advanced Features"]
+  },
+  {
+    title: "Premium Plan",
+    price: "$29.99 / month",
+    features: ["Unlimited Storage", "24/7 Support", "All Features Included"]
+  }
+];
+
+const container = document.getElementById("cards-container");
+
+plans.forEach(plan => {
+  container.innerHTML += Card(
+    plan.title,
+    plan.price,
+    plan.features
+  );
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+<!-- Prompt Used -->
+ Identify the problem in this code and Refactor it into a reusable component (e.g., Card(title, price, features)).
